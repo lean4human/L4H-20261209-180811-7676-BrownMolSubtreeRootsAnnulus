@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180811-7676-BrownMolSubtreeRootsAnnulus",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite tree $T$ of order $n$, let $s_k(T)$ be the number of $k$-vertex subsets that induce connected subgraphs. Its subtree polynomial is $\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k$.\n\nDetermine whether, for every finite tree $T$ of order $n\\ge 2$ and every $z\\in\\mathbb{C}$ such that $\\Phi_T(z)=0$, the following bounds hold.\n\n$$\\frac12\\le\\left|z+\\frac12\\right|\\le\\frac12+(n-1)^{1/(n-1)}.$$",
+          "title": "Brown–Mol Conjecture 4.2 on the Annulus for Subtree Roots",
+          "value": "The conjecture refines the disk bound in Theorem 2.5 by asking for an order-dependent outer radius and an inner root-free disk, both centered at $-1/2$."
+        },
+        "zh": {
+          "statement": "设有限树 $T$ 有 $n$ 个顶点，记 $s_k(T)$ 为诱导出连通子图的 $k$ 元顶点子集数。其子树多项式为 $\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k$。\n\n问对每棵满足 $n\\ge 2$ 的有限树 $T$ 及每个满足 $\\Phi_T(z)=0$ 的 $z\\in\\mathbb{C}$，是否都有下列两条界。\n\n$$\\frac12\\le\\left|z+\\frac12\\right|\\le\\frac12+(n-1)^{1/(n-1)}.$$",
+          "title": "Brown–Mol 猜想 4.2：子树多项式根的环域",
+          "value": "该猜想细化定理 2.5 的圆盘界，以 $-1/2$ 为共同圆心，提出依赖树阶数的外半径和内部无根圆盘。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jason I. Brown",
+          "Lucas Mol"
+        ],
+        "locator": "Conjecture 4.2 in §4, p. 14. The subtree polynomial is defined in §1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Brown and Mol report verification for orders up to 18 on p. 14. At the cited fixed commit TrureTuring refutes the conjecture with a 206-vertex tree whose subtree polynomial has a root at distance strictly less than one half from −1/2.",
+        "revision": "2690f3799473ceb37c3167c3ec24f12ba6fcece2",
+        "sha256": "09781dd9dcc92d5254b6d365ed41395cd580624bb63571b5618879f469bf5e68"
+      },
+      "state": "preparing",
+      "target_digest": "af0936e4eee1770d4681cab8256a09e4030bf0769973ec0d55c2cf17ed4ceabc"
+    }
+  }
 }
