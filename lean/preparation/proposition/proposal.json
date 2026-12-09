@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$T$ is a finite simple undirected tree with $n=|V(T)|\\ge2$.",
+      "id": "tree-order",
+      "lean_fragment": "∀ {V : Type} [Fintype V] (G : SimpleGraph V), G.IsTree → 2 ≤ Fintype.card V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $s_k(T)$ be the number of $k$-vertex subsets that induce connected subgraphs.",
+      "id": "subtree-subsets",
+      "lean_fragment": "{s : Finset V // (G.induce (↑s : Set V)).Connected}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its subtree polynomial is $\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k$.",
+      "id": "subtree-polynomial",
+      "lean_fragment": "∑ s : brownMol42ConnectedSubsets G, Polynomial.X ^ s.val.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and every $z\\in\\mathbb{C}$ such that $\\Phi_T(z)=0$",
+      "id": "complex-roots",
+      "lean_fragment": "∀ z : ℂ, (brownMol42SubtreePolynomial G).eval z = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac12\\le\\left|z+\\frac12\\right|",
+      "id": "inner-radius",
+      "lean_fragment": "(1 / 2 : ℝ) ≤ ‖z + 1 / 2‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|z+\\frac12\\right|\\le\\frac12+(n-1)^{1/(n-1)}",
+      "id": "outer-radius",
+      "lean_fragment": "let m : ℝ := (Fintype.card V - 1 : ℕ)\n      (1 / 2 : ℝ) ≤ ‖z + 1 / 2‖ ∧ ‖z + 1 / 2‖ ≤ 1 / 2 + m ^ (1 / m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2690f3799473ceb37c3167c3ec24f12ba6fcece2",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the full universal conjecture using the connected induced vertex subsets of a finite tree. It retains the two inclusive radius bounds as a conjunction.",
+      "credit": "Jason I. Brown and Lucas Mol proposed Conjecture 4.2 in arXiv:1810.08655v1 and report checking orders through 18. The fixed TrureTuring result later refutes the conjecture through its inner bound.",
+      "motivation": "An order-dependent annulus would sharpen the origin-centered disk of Theorem 2.5 and give a root-free open disk around minus one half.",
+      "statement": "For a finite tree $T$ of order $n$, let $s_k(T)$ be the number of $k$-vertex subsets that induce connected subgraphs. Its subtree polynomial is $\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k$.\n\nDetermine whether, for every finite tree $T$ of order $n\\ge 2$ and every $z\\in\\mathbb{C}$ such that $\\Phi_T(z)=0$, the following bounds hold.\n\n$$\\frac12\\le\\left|z+\\frac12\\right|\\le\\frac12+(n-1)^{1/(n-1)}.$$",
+      "title": "Brown–Mol Conjecture 4.2 on the Annulus for Subtree Roots"
+    },
+    "zh": {
+      "contribution": "此目标按阶数计入有限树的连通诱导顶点子集，对每棵合格的树及其每个复根同时保留内、外两条含端点的界。",
+      "credit": "Jason I. Brown 和 Lucas Mol 在 arXiv:1810.08655v1 提出猜想 4.2，并报告验证到 18 阶。随后 TrureTuring 的固定声明以违反内界的树否证该猜想。",
+      "motivation": "依赖树阶数的环域将细化定理 2.5 以原点为圆心的圆盘界，并给出以负二分之一为圆心的无根开圆盘。",
+      "statement": "设有限树 $T$ 有 $n$ 个顶点，记 $s_k(T)$ 为诱导出连通子图的 $k$ 元顶点子集数。其子树多项式为 $\\Phi_T(x)=\\sum_{k=1}^{n}s_k(T)x^k$。\n\n问对每棵满足 $n\\ge 2$ 的有限树 $T$ 及每个满足 $\\Phi_T(z)=0$ 的 $z\\in\\mathbb{C}$，是否都有下列两条界。\n\n$$\\frac12\\le\\left|z+\\frac12\\right|\\le\\frac12+(n-1)^{1/(n-1)}.$$",
+      "title": "Brown–Mol 猜想 4.2：子树多项式根的环域"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180811-7676-BrownMolSubtreeRootsAnnulus",
+  "review_scope": {
+    "boundary_cases": "Order two is included and order one is outside the paper’s conjecture. Zero is a root and has distance one half from the center. In the two-vertex tree the other root is minus two and attains the outer radius three halves.",
+    "correspondence": {
+      "conclusion": "The complex norm is distance from minus one half. Its real lower and upper bounds are inclusive and joined by conjunction. The real power uses the positive natural order minus one cast to the reals.",
+      "correspondence": "Grouping the monomials by cardinality gives the source coefficient formula. Polynomial evaluation picks exactly its complex roots, and the two Lean conjuncts express membership in the printed annulus.",
+      "definitions": "The source counts induced connected vertex subsets of size k. The Lean subtype contains exactly those finite subsets, and the sum contributes a unit monomial whose degree is the subset cardinality.",
+      "hypotheses": "The implicit finite vertex type supplies a cardinality, and the graph must be a simple tree of order at least two. Each complex number satisfying the polynomial evaluation equality enters the conclusion.",
+      "reviewer": "site-review-5nm9qfzPy710NZFGbUKsalxyenFfgz6o-ULsWziwrxs",
+      "scope": "The target keeps the original full Conjecture 4.2 as a proposition. The other disk conjecture, extremal-tree uniqueness, and closure questions have separate scopes. The later refutation is credited separately.",
+      "source_statement": "ArXiv:1810.08655v1, page 1 in Section 1 defines the subtree polynomial. Page 14 in Section 4 states Conjecture 4.2 for every tree of order at least two and all of its subtree roots."
+    },
+    "dependencies": "The frozen target imports Mathlib for graphs, finite sets, polynomials and complex and real arithmetic. The refutation is a separate fixed upstream declaration used only in the planned solution.",
+    "domains": "Vertices range over finite types and graphs are undirected and simple. The root variable and polynomial coefficients are complex. Cardinality starts in the naturals, and the outer-radius power and norm are real.",
+    "nonvacuity": "The two-vertex tree satisfies the tree and order hypotheses. The singleton terms, the whole-tree term, and zero evaluation also show concretely that the definition and root domain apply.",
+    "preparer": "site-publication-2690f3799473ceb37c3167c3ec24f12ba6fcece2",
+    "reviewer": "site-review-5nm9qfzPy710NZFGbUKsalxyenFfgz6o-ULsWziwrxs",
+    "source_sha256": "09781dd9dcc92d5254b6d365ed41395cd580624bb63571b5618879f469bf5e68",
+    "target_digest": "af0936e4eee1770d4681cab8256a09e4030bf0769973ec0d55c2cf17ed4ceabc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jason I. Brown",
+      "Lucas Mol"
+    ],
+    "locator": "Conjecture 4.2 in §4, p. 14. The subtree polynomial is defined in §1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Brown and Mol report verification for orders up to 18 on p. 14. At the cited fixed commit TrureTuring refutes the conjecture with a 206-vertex tree whose subtree polynomial has a root at distance strictly less than one half from −1/2.",
+    "revision": "2690f3799473ceb37c3167c3ec24f12ba6fcece2",
+    "sha256": "09781dd9dcc92d5254b6d365ed41395cd580624bb63571b5618879f469bf5e68"
+  },
+  "source_digest": "09781dd9dcc92d5254b6d365ed41395cd580624bb63571b5618879f469bf5e68",
+  "sources": {
+    "README.md": {
+      "sha256": "09781dd9dcc92d5254b6d365ed41395cd580624bb63571b5618879f469bf5e68"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate def brownMol42ConnectedSubsets {V : Type*} (G : SimpleGraph V) :=\n  {s : Finset V // (G.induce (↑s : Set V)).Connected}\n\nprivate noncomputable instance brownMol42ConnectedSubsetsFintype\n    {V : Type*} [Finite V] (G : SimpleGraph V) :\n    Fintype (brownMol42ConnectedSubsets G) :=\n  letI := Fintype.ofFinite V\n  Fintype.ofFinite {s : Finset V // (G.induce (↑s : Set V)).Connected}\n\n/-- The generating polynomial of the nonempty connected induced vertex sets. -/\nnoncomputable def brownMol42SubtreePolynomial {V : Type*} [Finite V]\n    (G : SimpleGraph V) : Polynomial ℂ :=\n  ∑ s : brownMol42ConnectedSubsets G, Polynomial.X ^ s.val.card\n\n/-- Brown and Mol, arXiv:1810.08655v1, Conjecture 4.2 (p. 14). -/\ndef wishpool_target_prop : Prop :=\n  ∀ {V : Type} [Fintype V] (G : SimpleGraph V), G.IsTree → 2 ≤ Fintype.card V →\n    ∀ z : ℂ, (brownMol42SubtreePolynomial G).eval z = 0 →\n      let m : ℝ := (Fintype.card V - 1 : ℕ)\n      (1 / 2 : ℝ) ≤ ‖z + 1 / 2‖ ∧ ‖z + 1 / 2‖ ≤ 1 / 2 + m ^ (1 / m)\n",
+    "state": "preparing",
+    "target_digest": "af0936e4eee1770d4681cab8256a09e4030bf0769973ec0d55c2cf17ed4ceabc"
+  },
+  "target_id": "proposition"
+}

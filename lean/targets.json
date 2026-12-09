@@ -24,6 +24,30 @@
           "value": "该猜想细化定理 2.5 的圆盘界，以 $-1/2$ 为共同圆心，提出依赖树阶数的外半径和内部无根圆盘。"
         }
       },
+      "review": {
+        "boundary_cases": "Order two is included and order one is outside the paper’s conjecture. Zero is a root and has distance one half from the center. In the two-vertex tree the other root is minus two and attains the outer radius three halves.",
+        "correspondence": {
+          "conclusion": "The complex norm is distance from minus one half. Its real lower and upper bounds are inclusive and joined by conjunction. The real power uses the positive natural order minus one cast to the reals.",
+          "correspondence": "Grouping the monomials by cardinality gives the source coefficient formula. Polynomial evaluation picks exactly its complex roots, and the two Lean conjuncts express membership in the printed annulus.",
+          "definitions": "The source counts induced connected vertex subsets of size k. The Lean subtype contains exactly those finite subsets, and the sum contributes a unit monomial whose degree is the subset cardinality.",
+          "hypotheses": "The implicit finite vertex type supplies a cardinality, and the graph must be a simple tree of order at least two. Each complex number satisfying the polynomial evaluation equality enters the conclusion.",
+          "reviewer": "site-review-5nm9qfzPy710NZFGbUKsalxyenFfgz6o-ULsWziwrxs",
+          "scope": "The target keeps the original full Conjecture 4.2 as a proposition. The other disk conjecture, extremal-tree uniqueness, and closure questions have separate scopes. The later refutation is credited separately.",
+          "source_statement": "ArXiv:1810.08655v1, page 1 in Section 1 defines the subtree polynomial. Page 14 in Section 4 states Conjecture 4.2 for every tree of order at least two and all of its subtree roots."
+        },
+        "dependencies": "The frozen target imports Mathlib for graphs, finite sets, polynomials and complex and real arithmetic. The refutation is a separate fixed upstream declaration used only in the planned solution.",
+        "domains": "Vertices range over finite types and graphs are undirected and simple. The root variable and polynomial coefficients are complex. Cardinality starts in the naturals, and the outer-radius power and norm are real.",
+        "evidence": {
+          "audit_sha256": "f167b6663a0fedc125bf2c43a4802e91f307ae4ae4bafea491022825c685b188",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1912046d5280c993bf9393d423701b62b42738f9bd6dae493cc4903e281ca421"
+        },
+        "nonvacuity": "The two-vertex tree satisfies the tree and order hypotheses. The singleton terms, the whole-tree term, and zero evaluation also show concretely that the definition and root domain apply.",
+        "preparer": "site-publication-2690f3799473ceb37c3167c3ec24f12ba6fcece2",
+        "reviewer": "site-review-5nm9qfzPy710NZFGbUKsalxyenFfgz6o-ULsWziwrxs",
+        "source_sha256": "09781dd9dcc92d5254b6d365ed41395cd580624bb63571b5618879f469bf5e68",
+        "target_digest": "af0936e4eee1770d4681cab8256a09e4030bf0769973ec0d55c2cf17ed4ceabc"
+      },
       "source": {
         "authors": [
           "Jason I. Brown",
@@ -35,7 +59,7 @@
         "revision": "2690f3799473ceb37c3167c3ec24f12ba6fcece2",
         "sha256": "09781dd9dcc92d5254b6d365ed41395cd580624bb63571b5618879f469bf5e68"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "af0936e4eee1770d4681cab8256a09e4030bf0769973ec0d55c2cf17ed4ceabc"
     }
   }

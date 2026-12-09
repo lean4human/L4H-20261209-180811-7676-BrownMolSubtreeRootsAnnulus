@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower threshold is inclusive at two. An empty graph or the one-vertex tree cannot satisfy the stated order condition.",
+      "clause": "tree-order",
+      "conclusion": "After these hypotheses, the target applies the annulus assertion to every complex root of this tree’s subtree polynomial.",
+      "definitions": "SimpleGraph supplies undirected simple adjacency, and IsTree expresses a connected acyclic graph. Fintype.card is the order of the tree.",
+      "dependencies": "Mathlib supplies finite types, their cardinality, simple graphs and IsTree. This part uses the frozen target’s Mathlib import.",
+      "hypotheses": "The graph is assumed to be a tree with at least two vertices. These are the graph hypotheses in the opening sentence of the conjecture.",
+      "nonvacuity": "The graph on two adjacent vertices is a finite simple tree and supplies a concrete instance of the order and tree hypotheses.",
+      "quantifiers": "The finite vertex type and the graph are universally quantified. Relabeling permits any paper tree to use a finite vertex type at this universe.",
+      "scope_and_credit": "Brown and Mol impose this order threshold on page 14. Their check through order 18 is historical evidence and leaves larger orders in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set fails connectedness and supplies no constant term. A singleton induces a connected graph and is counted in degree one.",
+      "clause": "subtree-subsets",
+      "conclusion": "Grouping the subtype elements of cardinality k gives exactly the paper’s count of order-k subtrees, with one element per vertex set.",
+      "definitions": "Inducing a graph on its vertex set keeps every original edge with both endpoints there. Connectedness includes existence of a vertex.",
+      "dependencies": "Mathlib supplies Finset, induction of a simple graph on a set, and connectedness. The local finite instance enumerates this finite subtype.",
+      "hypotheses": "Every counted subset must induce a connected graph. The enclosing assertion uses a finite tree, as in the paper’s definition.",
+      "nonvacuity": "Every vertex of a tree in scope supplies a singleton, and the entire vertex set induces the connected tree itself.",
+      "quantifiers": "The sum ranges over finite vertex subsets of the given graph that satisfy the induced-graph connectedness predicate.",
+      "scope_and_credit": "This is the definition of a subtree on page 1 in Section 1. Section 1 also identifies the polynomial with the connected set polynomial on trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term is zero, and the whole vertex set of a tree contributes the unique monomial of degree n.",
+      "clause": "subtree-polynomial",
+      "conclusion": "The coefficient of degree k is the count of the size-k subsets. Therefore the polynomial is the generating polynomial stated on page 1.",
+      "definitions": "Polynomial.X is the variable over the complex numbers. The natural exponent is the cardinality of the subset and the monomial coefficient is one.",
+      "dependencies": "The construction uses the local Fintype instance and Mathlib polynomials over the complex numbers. The formula is defined before the target.",
+      "hypotheses": "The vertex type is finite, so the selected subset family and the polynomial sum are finite. Membership is determined by induced connectedness.",
+      "nonvacuity": "The two-vertex tree has two degree-one contributions and one degree-two contribution. The resulting polynomial is x squared plus twice x.",
+      "quantifiers": "There is one summand for each connected induced vertex subset. Grouping them by size gives the finite sum over k from one through n.",
+      "scope_and_credit": "The source formula is the global subtree polynomial in Section 1, page 1. The local polynomial at a vertex introduced later has a different scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is included because all monomials have positive degree. Real and nonreal roots both occur within the complex domain.",
+      "clause": "complex-roots",
+      "conclusion": "Every complex root of every eligible tree must fulfill both bounds. The implication takes the root equation as its premise.",
+      "definitions": "A subtree root is a complex number at which the full tree’s subtree polynomial evaluates to zero, as named on page 2.",
+      "dependencies": "The equality uses Mathlib’s polynomial evaluation over the complex coefficient field and the locally defined subtree polynomial.",
+      "hypotheses": "The evaluation equality is used with the existing finite tree and order hypotheses. There is no realness or nonzero condition on the root.",
+      "nonvacuity": "Zero is a root for each eligible tree. For the two-vertex tree, minus two is another root, so the assertion applies to nonzero roots too.",
+      "quantifiers": "After choosing any eligible tree, the target quantifies over all complex numbers and makes annulus membership conditional on evaluation at zero.",
+      "scope_and_credit": "The universal reading follows from the phrase “the subtree roots of T are contained” on page 14 and the naming on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero lies on the inner circle and is allowed because equality is included. The conjecture includes every eligible order.",
+      "clause": "inner-radius",
+      "conclusion": "The left conjunct requires distance at least one half. The direction excludes the open inner disk and allows its boundary.",
+      "definitions": "The complex norm measures the distance between z and the center minus one half. The lower radius is the fixed real number one half.",
+      "dependencies": "The statement uses the complex norm and real inequality from Mathlib. The fixed TrureTuring example is used only for the separately cited refutation.",
+      "hypotheses": "The finite simple tree, order at least two, and polynomial root equation are the only hypotheses for requiring the inner bound.",
+      "nonvacuity": "The zero root witnesses the boundary. The fixed 206-vertex example has a root strictly inside the circle and falsifies this conjunct.",
+      "quantifiers": "The inner inequality applies to every complex root under the outer universal quantifiers over trees and roots.",
+      "scope_and_credit": "This is the left inequality of Brown and Mol’s annulus on page 14. TrureTuring’s later strict violation of it refutes the full conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the real base and exponent are both one, so the outer radius is three halves. The root minus two attains it.",
+      "clause": "outer-radius",
+      "conclusion": "The right conjunct bounds the norm above by one half plus the indicated power, with the center and inequality direction as on page 14.",
+      "definitions": "The outer distance uses the same center. The real power with exponent one divided by m is the positive m-th root of m for m equal to n minus one.",
+      "dependencies": "The outer formula uses natural cardinality and subtraction, a cast to the reals, real division and real exponentiation from Mathlib.",
+      "hypotheses": "The order condition gives n minus one at least one, so subtraction in the naturals gives the intended value and its real reciprocal is defined.",
+      "nonvacuity": "The two-vertex tree shows the outer boundary is attained, and the zero root is also a valid input whose distance is one half.",
+      "quantifiers": "The outer inequality uses the same universal quantifiers over finite trees of order at least two and over all their complex roots.",
+      "scope_and_credit": "Brown and Mol’s translated outer inequality belongs to the complete annulus. The fixed declaration settles the conjunction through the inner radius.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1912046d5280c993bf9393d423701b62b42738f9bd6dae493cc4903e281ca421",
+  "repository": "lean4human/L4H-20261209-180811-7676-BrownMolSubtreeRootsAnnulus",
+  "reviewer_operation": "site-review-5nm9qfzPy710NZFGbUKsalxyenFfgz6o-ULsWziwrxs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1, pages 1–2 defines the subtree polynomial and its roots. Conjecture 4.2, Section 4, page 14 has a single universal assertion. The six audited clauses account for the finite simple tree and order threshold, exactly which vertex sets are counted, their generating polynomial, the universal complex root condition, and both inclusive inequalities with the same center and the specified outer exponent. The finite verification through order 18 is supporting evidence in the paper. The order-two and zero-root cases remain within the target, and the conjecture is preserved in the positive direction for a separate solution to refute.",
+  "source_digest": "09781dd9dcc92d5254b6d365ed41395cd580624bb63571b5618879f469bf5e68",
+  "target_id": "proposition"
+}
